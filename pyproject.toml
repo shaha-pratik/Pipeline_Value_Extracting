@@ -1,0 +1,48 @@
+[tool.poetry]
+name = "pipeline-value-extracting"
+version = "0.1.0"
+description = "Gitlab pipeline log scanner with GUI"
+authors = ["Pratik Shaha <pratikshaha339@gmail.com>"]
+readme = "README.md"
+packages = [
+    {include = "pipeline_value_finder"}
+]
+
+[tool.poetry.dependencies]
+python = "^3.12"
+poetry-core = "^2.2.1"
+python-dotenv = "^1.2.1"
+python-gitlab = "^7.0.0"
+tk= "*"
+
+[tool.poetry.scripts]
+pipeline-gui = "pipeline_value_finder.ui.ui_main:main"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pylint.'MESSAGES CONTROL']
+disable = [
+  "broad-exception-caught",
+  "import-error"
+]
+
+[tool.pylint.'FORMAT']
+max-line-length = 140
+
+[tool.mypy]
+ignore_missing_imports = true
+
+[tool.ruff]
+line-length = 140
+
+[tool.ruff.lint]
+extend-select = [
+    "I",  # isort
+    "S",  # bandit
+]
+ignore = [
+    "S101",  # Allow use of 'assert'
+    "S603",  # subprocess-without-shell-equals-true
+]
